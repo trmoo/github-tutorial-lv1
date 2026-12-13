@@ -1,0 +1,22 @@
+{
+  "name": "github-tutorial-lv1",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "깃허브 첫걸음 Lv.1 — 비전공자·고등학생이 웹 화면만으로 깃허브를 익히는 학습 웹앱. 연습용 깃허브 화면에서 먼저 해 보고 진짜 깃허브로 넘어간다.",
+  "license": "UNLICENSED",
+  "author": "티쳐무",
+  "scripts": {
+    "start": "vite",
+    "dev": "vite",
+    "build": "vite build && node tools/check-dist.mjs",
+    "preview": "vite preview",
+    "test": "node test/run.mjs",
+    "check:syntax": "node tools/check-syntax.mjs",
+    "check": "npm run check:syntax && npm test"
+  },
+  "devDependencies": {
+    "vite": "8.3.8",
+    "vite-plugin-singlefile": "2.3.4"
+  }
+}
