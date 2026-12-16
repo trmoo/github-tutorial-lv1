@@ -51,7 +51,7 @@ function sidebar(currentId) {
     h('a', { class: 'side-item' + (currentId === 'home' ? ' on' : ''), href: '#home' }, h('span', { class: 'si-ico' }, '🏠'), h('span', null, '처음 화면')),
     ...UNITS.map((u) => {
       const st = unitStatus(u);
-      return h('a', { class: 'side-item' + (currentId === u.id ? ' on' : '') + (st.all ? ' done' : ''), href: `#${u.id}/concept` },
+      return h('a', { class: `side-item tint-${u.no}` + (currentId === u.id ? ' on' : '') + (st.all ? ' done' : ''), href: `#${u.id}/concept` },
         h('span', { class: 'si-no' }, String(u.no)),
         h('span', { class: 'si-txt' }, u.title),
         h('span', { class: 'si-st', title: '연습 완료' }, st.all ? '🏅' : st.sim ? '✓' : ''));

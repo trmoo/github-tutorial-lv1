@@ -14,6 +14,7 @@ import { HOSPITAL, MD_SNIPPETS, MD_SAMPLE, MD_GOALS } from '../data/extras-data.
 import { checkerView } from './checker.js';
 import { UNITS } from '../data/units.js';
 import { LABELS_CHECKED } from '../data/labels.js';
+import { mascot } from '../lib/mascot.js';
 
 // ───────────── 🪪 연습용 아이디 ─────────────
 function idView() {
@@ -173,6 +174,7 @@ function certView() {
         h('td', null, `${r.right} / ${r.u.quiz.length}`))))),
     final ? h('div', { class: 'cert' },
       h('div', { class: 'cert-in' },
+        mascot('cheer', 'lg', '축하하는 새싹이'),
         h('div', { class: 'cert-top' }, '🌱 깃허브 첫걸음 Lv.1'),
         h('h2', null, '수 료 증'),
         h('p', { class: 'cert-name' }, '이름: ______________________'),

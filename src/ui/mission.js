@@ -11,6 +11,7 @@ import { getWorld, commitWorld, onWorldChange } from '../sim/state.js';
 import { prepare } from '../sim/world.js';
 import { createSim } from '../sim/browser.js';
 import { MISSIONS } from '../data/missions.js';
+import { mascot, confetti } from '../lib/mascot.js';
 
 if (!progress.mission || typeof progress.mission !== 'object') progress.mission = {};
 
@@ -112,7 +113,8 @@ export function practiceScreen(key, { onFinish } = {}) {
     let now = null;
     if (finished) {
       now = h('div', { class: 'mnow fin' },
-        h('div', { class: 'mfin-ico' }, '🎉'),
+        prevIdx >= 0 && prevIdx < idx ? confetti() : null,
+        mascot('cheer', 'lg', '해냈다! 기뻐하는 새싹이'),
         h('p', { class: 'mfin', html: rich(fillMe(def.finish, ww)) }),
         h('p', { class: 'muted small' }, '아래의 「진짜 깃허브에서 해 보기」 로 넘어가세요. 연습 화면은 그대로 남아 있어요.'));
     } else {
@@ -127,7 +129,7 @@ export function practiceScreen(key, { onFinish } = {}) {
           },
         }, st.action.label) : null,
         hintText ? h('div', { class: 'mhint-wrap' },
-          showHint ? h('div', { class: 'mhint', html: rich('💡 ' + hintText) })
+          showHint ? h('div', { class: 'mhint' }, mascot('think', 'sm'), h('span', { html: rich('💡 ' + hintText) }))
             : h('button', { type: 'button', class: 'btn small ghost', onclick: () => { showHint = true; drawPanel(); } }, '💡 힌트 보기')) : null);
     }
 

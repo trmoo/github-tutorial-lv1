@@ -9,6 +9,7 @@ import { LABELS_CHECKED } from '../data/labels.js';
 import { MISSIONS } from '../data/missions.js';
 import { practiceScreen } from '../ui/mission.js';
 import { EXTRAS } from './extras.js';
+import { mascot } from '../lib/mascot.js';
 
 export const TABS = [
   { id: 'concept', icon: '📖', label: '개념' },
@@ -45,11 +46,13 @@ export function renderUnit(u, tab, go) {
   else body = EXTRAS[tab] ? EXTRAS[tab](u, go) : h('p', null, '준비 중');
 
   const nextTab = tabs[tabIdx + 1];
-  return h('article', { class: 'unit' },
+  return h('article', { class: `unit tint-${u.no}` },
     h('header', { class: 'unit-head' },
-      h('div', { class: 'unit-no' }, `${u.no}단원`),
-      h('h1', null, u.icon, ' ', u.title),
-      h('p', { class: 'unit-sub' }, u.sub)),
+      h('div', { class: 'unit-ico', 'aria-hidden': 'true' }, u.icon),
+      h('div', { class: 'unit-htxt' },
+        h('div', { class: 'unit-no' }, `${u.no}단원`),
+        h('h1', null, u.title),
+        h('p', { class: 'unit-sub' }, u.sub))),
     h('nav', { class: 'unit-tabs', role: 'tablist' }, ...tabs.map((t) => h('a', {
       href: `#${u.id}/${t.id}`, class: 'utab' + (t.id === tab ? ' on' : ''), role: 'tab', 'aria-selected': t.id === tab ? 'true' : 'false',
     }, t.icon ? `${t.icon} ` : '', t.label, t.id === 'practice' && isDone(`${u.mission}/sim`) ? ' ✓' : ''))),
@@ -128,7 +131,9 @@ function quizView(u) {
   const score = h('div', { class: 'qscore' });
   const draw = () => {
     const right = u.quiz.filter((q, i) => saved[`q${i}`] === q.answer).length;
-    fill(score, `맞힌 문제 ${right} / ${u.quiz.length}`, right === u.quiz.length ? h('span', { class: 'qall' }, ' 🎉 모두 맞혔어요!') : null);
+    const all = right === u.quiz.length;
+    fill(score, mascot(all ? 'cheer' : right ? 'happy' : 'think', 'sm'),
+      h('span', null, `맞힌 문제 ${right} / ${u.quiz.length}`), all ? h('span', { class: 'qall' }, ' 🎉 모두 맞혔어요!') : null);
   };
   u.quiz.forEach((q, i) => wrap.appendChild(question(u, q, i, saved, draw)));
   draw();
@@ -160,6 +165,7 @@ function question(u, q, i, saved, onChange) {
         },
       }, h('span', { html: rich(o.t) })))),
       answered ? h('div', { class: 'qfeed ' + (right ? 'right' : 'wrong') },
+        mascot(right ? 'cheer' : 'oops', 'sm'),
         right ? h('p', { html: rich('✅ **맞았어요!** ' + q.explain) })
           : h('p', null, '❌ 다시 생각해 보세요. ', h('button', { type: 'button', class: 'linkbtn', onclick: () => { saved[`q${i}r`] = true; saveProgress(); draw(); } }, '정답과 해설 보기'),
             saved[`q${i}r`] ? h('span', { class: 'qexp', html: rich(` → 정답: **${q.type === 'ox' ? (q.answer ? '⭕' : '❌') : `${q.answer + 1}번`}** · ${q.explain}`) }) : null)) : null,

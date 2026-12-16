@@ -6,6 +6,7 @@ import { h, rich } from '../lib/ui.js';
 import { UNITS } from '../data/units.js';
 import { LABELS_CHECKED } from '../data/labels.js';
 import { unitStatus } from './unit.js';
+import { mascot } from '../lib/mascot.js';
 
 export function renderHome() {
   return h('article', { class: 'home' },
@@ -17,17 +18,20 @@ export function renderHome() {
         h('div', { class: 'hero-btns' },
           h('a', { class: 'btn primary big', href: '#u0/concept' }, '0단원부터 시작하기 →'),
           h('a', { class: 'btn big ghost', href: '#u1/practice' }, '🎮 바로 연습 화면으로'))),
+      h('div', { class: 'hero-pal' },
+        h('p', { class: 'bubble' }, '안녕! 나는 ', h('b', null, '새싹이'), '야.', h('br'), '같이 깃허브 해 보자!'),
+        mascot('happy', 'xl', '마스코트 새싹이')),
       h('div', { class: 'hero-flow', 'aria-label': '배우는 흐름' },
         ...[['📦', '저장소'], ['⬆️', 'index.html'], ['🌐', 'Pages'], ['🔗', '내 주소']].map(([i, t], k) => [
           k ? h('span', { class: 'flow-arrow' }, '→') : null, h('div', { class: 'flow-step' }, h('div', { class: 'flow-ico' }, i), h('div', null, t))]))),
     h('section', { class: 'how' },
-      h('div', { class: 'how-card' }, h('div', { class: 'how-ico' }, '🧪'), h('h3', null, '연습 화면'), h('p', null, '진짜 깃허브처럼 생긴 연습장이에요. 무엇을 눌러도 괜찮아요. 미션이 「여기를 누르세요」 하고 반짝여 줘요.')),
-      h('div', { class: 'how-card' }, h('div', { class: 'how-ico' }, '✅'), h('h3', null, '진짜로 해 보기'), h('p', null, '연습한 것을 진짜 github.com 에서 차례대로 따라 해요. 체크리스트로 확인해요.')),
-      h('div', { class: 'how-card' }, h('div', { class: 'how-ico' }, '🛟'), h('h3', null, '실수 · 문제'), h('p', null, '다들 한 번씩 겪는 실수와 고치는 법, 그리고 힌트·해설이 있는 확인 문제.'))),
+      h('div', { class: 'how-card tint-1' }, h('div', { class: 'how-ico' }, '🧪'), h('h3', null, '연습 화면'), h('p', null, '진짜 깃허브처럼 생긴 연습장이에요. 무엇을 눌러도 괜찮아요. 미션이 「여기를 누르세요」 하고 반짝여 줘요.')),
+      h('div', { class: 'how-card tint-0' }, h('div', { class: 'how-ico' }, '✅'), h('h3', null, '진짜로 해 보기'), h('p', null, '연습한 것을 진짜 github.com 에서 차례대로 따라 해요. 체크리스트로 확인해요.')),
+      h('div', { class: 'how-card tint-5' }, h('div', { class: 'how-ico' }, '🛟'), h('h3', null, '실수 · 문제'), h('p', null, '다들 한 번씩 겪는 실수와 고치는 법, 그리고 힌트·해설이 있는 확인 문제.'))),
     h('h2', { class: 'sec-title' }, '단원'),
     h('section', { class: 'ucards' }, ...UNITS.map((u) => {
       const st = unitStatus(u);
-      return h('a', { class: 'ucard' + (st.all ? ' done' : st.sim ? ' half' : ''), href: `#${u.id}/concept` },
+      return h('a', { class: `ucard tint-${u.no}` + (st.all ? ' done' : st.sim ? ' half' : ''), href: `#${u.id}/concept` },
         h('div', { class: 'uc-top' }, h('span', { class: 'uc-no' }, `${u.no}`), h('span', { class: 'uc-ico' }, u.icon)),
         h('h3', null, u.title),
         h('p', null, u.sub),

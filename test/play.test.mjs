@@ -73,6 +73,9 @@ export default async function () {
     ok(t.includes('깃허브 첫걸음'), '제목이 보인다');
     ok(t.includes('티쳐무'), '화면 아래 저작권 표시가 보인다');
     ok(t.includes('GitHub, Inc.'), '상표 안내가 보인다');
+    const pal = document.querySelector('.mascot');
+    ok(!!pal && pal.innerHTML.includes('msc-pot') && pal.innerHTML.includes('msc-leaf'), '첫 화면에 마스코트 새싹이(화분 · 떡잎)가 그려진다');
+    ok(!!pal && !/https?:/.test(pal.innerHTML), '새싹이 그림은 바깥 파일을 부르지 않는다');
   });
 
   // ② 모든 단원 · 모든 탭을 그려 본다
@@ -152,6 +155,8 @@ export default async function () {
     ok(textOf(app).includes('수 료 증'), '종합 미션을 마치면 수료증이 나타난다');
     const name = document.querySelector('.cert-name');
     ok(!!name && /^이름:\s*_+$/.test(name.textContent.trim()), '수료증 이름 칸은 비워 둔다(인쇄한 뒤 손으로 쓴다)');
+    const cheer = document.querySelector('.mascot');
+    ok(!!cheer && cheer.className.includes('mood-cheer'), '수료증에서 새싹이가 축하한다');
   });
 
   describe('가짜 DOM 위에서 오류가 나지 않았다', () => {
